@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 초등 2학년 수학 퀴즈</title>
+    <link rel="stylesheet" href="math-quiz.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1 id="main-title">🎓 초등 2학년 수학 퀴즈</h1>
+                <button id="language-btn" class="language-btn">🇺🇸 English</button>
+            </div>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-label" id="label-score">점수</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label" id="label-question">문제</span>
+                    <span class="stat-value"><span id="current-question">1</span>/10</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label" id="label-streak">연속 정답</span>
+                    <span class="stat-value" id="streak">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="quiz-container" id="quiz-container">
+            <div class="question-card">
+                <div class="question-type" id="question-type">덧셈</div>
+                <div class="question" id="question">5 + 3 = ?</div>
+                
+                <div class="answer-input">
+                    <input type="number" id="answer-input" placeholder="답을 입력하세요" autofocus>
+                    <button id="submit-btn" class="btn-primary" data-ko="확인" data-en="Submit">확인</button>
+                </div>
+
+                <div class="options" id="options">
+                    <!-- 선택지가 여기에 동적으로 추가됩니다 -->
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+            </div>
+
+            <div class="difficulty-selector">
+                <h3>난이도 선택:</h3>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-level="easy">쉬움 (1~20)</button>
+                    <button class="difficulty-btn" data-level="medium">보통 (1~50)</button>
+                    <button class="difficulty-btn" data-level="hard">어려움 (1~100)</button>
+                </div>
+            </div>
+
+            <div class="problem-types">
+                <h3>문제 유형:</h3>
+                <div class="type-checkboxes">
+                    <label>
+                        <input type="checkbox" id="type-addition" checked>
+                        <span>➕ 덧셈</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="type-subtraction" checked>
+                        <span>➖ 뺄셈</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="type-multiplication">
+                        <span>✖️ 곱셈 (구구단)</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="type-division">
+                        <span>➗ 나눗셈</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="type-comparison">
+                        <span>🔢 크기 비교</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="type-equation" checked>
+                        <span>🧮 방정식</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="type-wordProblem" checked>
+                        <span>📝 문장제</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-container hidden" id="result-container">
+            <div class="result-card">
+                <div class="result-emoji" id="result-emoji">🎉</div>
+                <h2 id="result-title">퀴즈 완료!</h2>
+                <div class="result-score">
+                    <p>총 점수: <span id="final-score">0</span>점</p>
+                    <p>정답률: <span id="accuracy">0</span>%</p>
+                    <p>최고 연속 정답: <span id="best-streak">0</span></p>
+                </div>
+                <div class="result-message" id="result-message"></div>
+                <button class="btn-primary" id="restart-btn">다시 시작</button>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <script src="math-quiz.js"></script>
+</body>
+</html>

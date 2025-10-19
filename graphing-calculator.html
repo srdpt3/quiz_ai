@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그래프 계산기</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>📊 그래프 계산기</h1>
+        
+        <div class="controls">
+            <div class="equation-input">
+                <label for="equation">방정식 입력:</label>
+                <input type="text" id="equation" placeholder="예: x^2, sin(x), 17x²-16|x|y+17y²=225" value="">
+                <button id="plot-btn">그래프 그리기</button>
+                <button id="clear-btn">지우기</button>
+            </div>
+            
+            <div class="equation-list">
+                <h3>저장된 방정식:</h3>
+                <div id="saved-equations"></div>
+            </div>
+            
+            <div class="range-controls">
+                <div class="range-group">
+                    <label>X 범위:</label>
+                    <input type="number" id="x-min" value="-10" step="1">
+                    <span>~</span>
+                    <input type="number" id="x-max" value="10" step="1">
+                </div>
+                <div class="range-group">
+                    <label>Y 범위:</label>
+                    <input type="number" id="y-min" value="-10" step="1">
+                    <span>~</span>
+                    <input type="number" id="y-max" value="10" step="1">
+                </div>
+                <button id="reset-view">기본 보기</button>
+            </div>
+            
+            <div class="examples">
+                <h3>예제 방정식:</h3>
+                <button class="example-btn" data-eq="17x²-16|x|y+17y²=225" style="background: #e74c3c;">❤️ 사랑의 방정식</button>
+                <button class="example-btn" data-eq="x^2">x²</button>
+                <button class="example-btn" data-eq="sin(x)">sin(x)</button>
+                <button class="example-btn" data-eq="cos(x)">cos(x)</button>
+                <button class="example-btn" data-eq="x^2+y^2=25">원</button>
+                <button class="example-btn" data-eq="sqrt(x)">√x</button>
+                <button class="example-btn" data-eq="1/x">1/x</button>
+                <button class="example-btn" data-eq="x^2/16+y^2/9=1">타원</button>
+                <button class="example-btn" data-eq="abs(x)">|x|</button>
+                <button class="example-btn" data-eq="x^3 - 2*x">x³ - 2x</button>
+            </div>
+            
+            <div class="instructions">
+                <h3>사용 가능한 함수:</h3>
+                <ul>
+                    <li><strong>명시적 함수:</strong> y = f(x) 형태 (예: x^2, sin(x))</li>
+                    <li><strong>암시적 방정식:</strong> f(x,y) = 값 형태 (예: x^2+y^2=25)</li>
+                    <li><strong>기본 연산:</strong> +, -, *, /, ^(거듭제곱)</li>
+                    <li><strong>삼각함수:</strong> sin(x), cos(x), tan(x)</li>
+                    <li><strong>기타:</strong> sqrt(x), abs(x), |x|, exp(x), log(x), ln(x)</li>
+                    <li><strong>상수:</strong> pi, e</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="graph-container">
+            <canvas id="graph-canvas"></canvas>
+            <div class="coordinates" id="coordinates"></div>
+        </div>
+    </div>
+    
+    <script src="calculator.js"></script>
+</body>
+</html>
